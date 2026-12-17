@@ -23,7 +23,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="theme-color" content="#0e0e0d">
 <link rel="preload" href="../fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=15">
+<link rel="stylesheet" href="../css/style.css?v=16">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -242,6 +242,53 @@
     </div>
   </div>
 </footer>
+
+
+<!-- Pop-up Hivernales 2026 : s'affiche jusqu'au 20/12/2026 inclus, une fois par visite, puis se retire seul -->
+<div class="evt" id="evt" hidden role="dialog" aria-modal="true" aria-labelledby="evt-titre">
+  <div class="evt__boite">
+    <button class="evt__fermer" type="button" data-evt-fermer aria-label="Close this window">×</button>
+    <p class="evt__surtitre">Right outside L’Escale</p>
+    <h2 id="evt-titre">Les Hivernales</h2>
+    <p class="evt__dates">16 to 20 December · Place Cardinal Mercier</p>
+    <p>The City of Wavre is holding Les Hivernales on our square: mulled wine, tartiflette, an eisstock lane, a photo booth, wooden games and live music for five days.</p>
+    <ul>
+      <li>Weekdays 12:00 to 23:00, weekend 10:00 to 23:00</li>
+      <li>Saturday 19/12, 18:00 to 19:00: parade of illuminated tractors</li>
+      <li>Sunday 20/12: shops in Wavre open exceptionally</li>
+      <li>Free parking in Wavre from 16 to 21 December</li>
+    </ul>
+    <div class="evt__images">
+      <figure><a href="../img/hivernales/hivernales-2026.jpg" target="_blank" rel="noopener" aria-label="Les Hivernales programme (enlarge)"><img src="../img/hivernales/hivernales-2026.jpg" alt="Poster with the programme of Les Hivernales, 16 to 20 December, Place Cardinal Mercier in Wavre" width="900" height="1671" loading="lazy"></a><figcaption>Les Hivernales programme</figcaption></figure>
+      <figure><a href="../img/hivernales/wavre-fetes-2026.jpg" target="_blank" rel="noopener" aria-label="Wavre festive programme (enlarge)"><img src="../img/hivernales/wavre-fetes-2026.jpg" alt="Poster “Wavre prend des airs de fête”, 4 December to 3 January" width="900" height="1670" loading="lazy"></a><figcaption>Wavre in festive mood (04/12 – 03/01)</figcaption></figure>
+    </div>
+    <p>Between two activities, drop in for a drink in the warm.</p>
+    <button class="evt__bouton" type="button" data-evt-fermer>Close</button><a class="evt__lien" href="https://www.wavre.be/fetes2026" target="_blank" rel="noopener">Full programme on wavre.be (in French)</a>
+  </div>
+</div>
+<script>
+(function () {
+  var fin = new Date('2026-12-21T00:00:00+01:00');
+  var evt = document.getElementById('evt');
+  if (!evt || new Date() >= fin) return;
+  try { if (sessionStorage.getItem('evt-hivernales-2026')) return; } catch (e) {}
+  var avant = null;
+  function fermer() {
+    evt.hidden = true;
+    document.removeEventListener('keydown', touche);
+    try { sessionStorage.setItem('evt-hivernales-2026', '1'); } catch (e) {}
+    if (avant && avant.focus) avant.focus();
+  }
+  function touche(e) { if (e.key === 'Escape') fermer(); }
+  evt.addEventListener('click', function (e) { if (e.target === evt || e.target.hasAttribute('data-evt-fermer')) fermer(); });
+  setTimeout(function () {
+    avant = document.activeElement;
+    evt.hidden = false;
+    document.addEventListener('keydown', touche);
+    evt.querySelector('.evt__fermer').focus();
+  }, 900);
+})();
+</script>
 
 </body>
 </html>

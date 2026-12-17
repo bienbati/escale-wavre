@@ -23,7 +23,7 @@
 <meta property="og:locale" content="nl_BE">
 <meta name="theme-color" content="#0e0e0d">
 <link rel="preload" href="../fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=15">
+<link rel="stylesheet" href="../css/style.css?v=16">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -242,6 +242,53 @@
     </div>
   </div>
 </footer>
+
+
+<!-- Pop-up Hivernales 2026 : s'affiche jusqu'au 20/12/2026 inclus, une fois par visite, puis se retire seul -->
+<div class="evt" id="evt" hidden role="dialog" aria-modal="true" aria-labelledby="evt-titre">
+  <div class="evt__boite">
+    <button class="evt__fermer" type="button" data-evt-fermer aria-label="Venster sluiten">×</button>
+    <p class="evt__surtitre">Vlak voor L’Escale</p>
+    <h2 id="evt-titre">Les Hivernales</h2>
+    <p class="evt__dates">Van 16 tot 20 december · Kardinaal Mercierplein</p>
+    <p>De stad Waver organiseert Les Hivernales op ons plein: glühwein, tartiflette, eisstockbaan, fotohokje, houten spelletjes en muzikale animatie, vijf dagen lang.</p>
+    <ul>
+      <li>Weekdagen van 12u tot 23u, in het weekend van 10u tot 23u</li>
+      <li>Zaterdag 19/12 van 18u tot 19u: parade van verlichte tractoren</li>
+      <li>Zondag 20/12: uitzonderlijke opening van de winkels in Waver</li>
+      <li>Gratis parkeren in Waver van 16 tot 21 december</li>
+    </ul>
+    <div class="evt__images">
+      <figure><a href="../img/hivernales/hivernales-2026.jpg" target="_blank" rel="noopener" aria-label="Programma Les Hivernales (vergroten)"><img src="../img/hivernales/hivernales-2026.jpg" alt="Affiche met het programma van Les Hivernales, 16 tot 20 december, Kardinaal Mercierplein in Waver" width="900" height="1671" loading="lazy"></a><figcaption>Programma Les Hivernales</figcaption></figure>
+      <figure><a href="../img/hivernales/wavre-fetes-2026.jpg" target="_blank" rel="noopener" aria-label="Programma van de feesten in Waver (vergroten)"><img src="../img/hivernales/wavre-fetes-2026.jpg" alt="Affiche „Wavre prend des airs de fête”, van 4 december tot 3 januari" width="900" height="1670" loading="lazy"></a><figcaption>Waver in feeststemming (04/12 – 03/01)</figcaption></figure>
+    </div>
+    <p>Tussen twee activiteiten door: kom even binnen bij ons voor een drankje in de warmte.</p>
+    <button class="evt__bouton" type="button" data-evt-fermer>Sluiten</button><a class="evt__lien" href="https://www.wavre.be/fetes2026" target="_blank" rel="noopener">Volledig programma op wavre.be (in het Frans)</a>
+  </div>
+</div>
+<script>
+(function () {
+  var fin = new Date('2026-12-21T00:00:00+01:00');
+  var evt = document.getElementById('evt');
+  if (!evt || new Date() >= fin) return;
+  try { if (sessionStorage.getItem('evt-hivernales-2026')) return; } catch (e) {}
+  var avant = null;
+  function fermer() {
+    evt.hidden = true;
+    document.removeEventListener('keydown', touche);
+    try { sessionStorage.setItem('evt-hivernales-2026', '1'); } catch (e) {}
+    if (avant && avant.focus) avant.focus();
+  }
+  function touche(e) { if (e.key === 'Escape') fermer(); }
+  evt.addEventListener('click', function (e) { if (e.target === evt || e.target.hasAttribute('data-evt-fermer')) fermer(); });
+  setTimeout(function () {
+    avant = document.activeElement;
+    evt.hidden = false;
+    document.addEventListener('keydown', touche);
+    evt.querySelector('.evt__fermer').focus();
+  }, 900);
+})();
+</script>
 
 </body>
 </html>
